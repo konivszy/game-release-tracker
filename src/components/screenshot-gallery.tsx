@@ -27,7 +27,7 @@ export function ScreenshotGallery({ screenshots, gameSlug, gameName }: { screens
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {screenshots.map((s, i) => (
           <li key={s.id}>
-            <button type="button" onClick={() => open(i)} className="group relative block aspect-video w-full overflow-hidden rounded-xl border border-line" aria-label={`Open screenshot ${i + 1} of ${count}`}>
+            <button type="button" onClick={() => open(i)} className="group relative block aspect-video w-full overflow-hidden border border-ink" aria-label={`Open screenshot ${i + 1} of ${count}`}>
               <Image src={s.url} alt="" fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 33vw, 50vw" unoptimized={s.url.startsWith("/demo/")} className="object-cover transition duration-300 group-hover:scale-105" />
             </button>
           </li>
@@ -45,8 +45,32 @@ export function ScreenshotGallery({ screenshots, gameSlug, gameName }: { screens
       >
         {current && (
           <figure>
-            <div className="relative aspect-video overflow-hidden rounded-xl bg-black">
+            <div className="relative aspect-video overflow-hidden bg-black">
               <Image src={current.url} alt={`${gameName}, screenshot ${index + 1}`} fill sizes="92vw" loading="eager" unoptimized={current.url.startsWith("/demo/")} className="object-contain" />
+              {count > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => step(-1)}
+                    aria-label="Previous screenshot"
+                    className="absolute left-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center border border-ink bg-bg/90 text-ink transition hover:bg-accent hover:text-accent-ink"
+                  >
+                    <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M15 5l-7 7 7 7" strokeLinecap="square" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => step(1)}
+                    aria-label="Next screenshot"
+                    className="absolute right-3 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center border border-ink bg-bg/90 text-ink transition hover:bg-accent hover:text-accent-ink"
+                  >
+                    <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M9 5l7 7-7 7" strokeLinecap="square" />
+                    </svg>
+                  </button>
+                </>
+              )}
             </div>
             <figcaption className="mt-3 flex items-center justify-between gap-3 text-sm text-muted">
               <span className="tabular">

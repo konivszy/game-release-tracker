@@ -20,7 +20,7 @@ Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind 
 The app uses Cache Components with Partial Prerendering. Data functions in `src/lib/games.ts` are marked `'use cache'` with `cacheLife('hours')`, so their results become part of the static shell and RAWG is called a few times an hour, not once per visitor (the free tier allows 20,000 requests a month).
 
 - Home and platform pages are fully static and revalidate hourly.
-- The 20 most anticipated game pages are prerendered at build time. Any other game is served an instant shell on its first visit, rendered in the background and cached (ISR).
+- Every game in the upcoming list is prerendered at build time. A game outside the list is served an instant shell on its first visit, rendered in the background and cached (ISR).
 - Search reads `searchParams`, so it streams behind a `<Suspense>` boundary while the rest of the page stays static.
 
 ### Data layer

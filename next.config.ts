@@ -23,7 +23,9 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  "upgrade-insecure-requests",
+  // Safari rewrites every subresource request to https, which breaks any server that only speaks http (a local build, for example).
+  // Vercel serves the site over https, so the directive is added only when building there.
+  ...(process.env.VERCEL ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 
 const securityHeaders = [
@@ -39,7 +41,11 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "media.rawg.io", pathname: "/media/**" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "media.rawg.io", pathname: "/media/**" },
+      { protocol: "https", hostname: "shared.akamai.steamstatic.com", pathname: "/store_item_assets/**" },
+      { protocol: "https", hostname: "shared.steamstatic.com", pathname: "/store_item_assets/**" },
+    ],
     formats: ["image/avif", "image/webp"],
     // RAWG images don't change under the same URL; keep optimised copies for 30 days.
     minimumCacheTTL: 2_592_000,

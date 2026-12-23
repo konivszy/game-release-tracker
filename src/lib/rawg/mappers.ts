@@ -79,6 +79,28 @@ export function toStoreLinks(stores: RawgStore[]) {
   });
 }
 
+/** Plain text from RAWG's HTML description: paragraphs and line breaks become newlines, tags go, common entities decode. */
+export function htmlToText(html: string | null | undefined): string {
+  if (!html) return "";
+  const ENTITIES: Record<string, string> = {
+    amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ",
+    mdash: "\u2014", ndash: "\u2013", hellip: "\u2026", lsquo: "\u2018", rsquo: "\u2019", ldquo: "\u201C", rdquo: "\u201D",
+  };
+  return html
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/p>/gi, "\n\n")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, code: string) => {
+      if (code[0] === "#") {
+        const n = code[1].toLowerCase() === "x" ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
+        return Number.isFinite(n) ? String.fromCodePoint(n) : match;
+      }
+      return ENTITIES[code.toLowerCase()] ?? match;
+    })
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 export function toGameDetail(
   d: RawgGameDetail,
   screenshots: RawgScreenshot[],
@@ -93,7 +115,7 @@ export function toGameDetail(
   }
   return {
     ...toGameSummary(d),
-    description: (d.description_raw ?? "").trim(),
+    description: (d.description_raw?.trim() || htmlToText(d.description)).trim(),
     website,
     developers: (d.developers ?? []).map(({ slug, name }) => ({ slug, name })),
     publishers: (d.publishers ?? []).map(({ slug, name }) => ({ slug, name })),

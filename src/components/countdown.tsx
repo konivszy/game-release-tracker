@@ -12,28 +12,28 @@ const UNITS = [
   ["seconds", "Sec"],
 ] as const;
 
-/** Big D/H/M/S countdown. Until hydration it shows dashes in the same boxes, so nothing shifts. */
+/** Big D/H/M/S countdown drawn as grid cells. Until hydration it shows dashes in the same cells, so nothing shifts. */
 export function Countdown({ released, tba }: Props) {
   const now = useNow();
   const target = tba ? null : parseReleaseDate(released);
 
   if (!target) {
-    return <p className="font-display text-2xl font-semibold text-muted">Release date to be announced</p>;
+    return <p className="font-display text-2xl font-bold text-muted">Release date to be announced</p>;
   }
 
   const left = now === null ? null : timeUntil(target, new Date(now));
   if (left && left.totalMs === 0) {
-    return <p className="font-display text-3xl font-bold text-accent">Out now</p>;
+    return <p className="font-display text-4xl font-extrabold text-accent">Out now</p>;
   }
 
   return (
-    <div role="timer" aria-label={`Releases ${formatReleaseDate(released, tba)}`} className="flex gap-2 sm:gap-3">
+    <div role="timer" aria-label={`Releases ${formatReleaseDate(released, tba)}`} className="grid grid-cols-4 border-l border-t border-ink">
       {UNITS.map(([key, label]) => (
-        <div key={key} className="min-w-16 rounded-xl border border-line bg-surface/80 px-3 py-2 text-center sm:min-w-20">
-          <span className="tabular block font-display text-2xl font-bold text-ink sm:text-4xl">
+        <div key={key} className="border-b border-r border-ink bg-surface px-2 py-3 text-center sm:px-3 sm:py-4">
+          <span className="tabular block font-display text-3xl font-extrabold leading-none tracking-tight sm:text-5xl">
             {left === null ? "--" : String(left[key]).padStart(2, "0")}
           </span>
-          <span className="text-[11px] font-medium uppercase tracking-widest text-muted">{label}</span>
+          <span className="mt-2 block text-[11px] font-medium uppercase tracking-widest text-muted">{label}</span>
         </div>
       ))}
     </div>

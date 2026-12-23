@@ -15,8 +15,8 @@ export function WatchlistButton({ game, size = "md" }: { game: GameSummary; size
 
   const base =
     size === "sm"
-      ? "h-9 w-9 justify-center rounded-full"
-      : "h-11 gap-2 rounded-full px-5 text-sm font-semibold";
+      ? "h-9 w-9 justify-center"
+      : "h-11 gap-2 px-5 text-sm font-semibold";
 
   return (
     <button

@@ -17,13 +17,10 @@ import { PLATFORM_FAMILIES } from "@/lib/platforms";
 import { gameJsonLd, summarise } from "@/lib/seo";
 import type { GameDetail } from "@/lib/types";
 
-/** The 20 most anticipated games are built ahead; any other game is rendered on its first visit and then cached (ISR). */
+/** Every game in the upcoming list is built ahead, so its page opens instantly; a game outside the list is rendered on its first visit and then cached (ISR). */
 export async function generateStaticParams() {
   const { games } = await getUpcomingGames();
-  return [...games]
-    .sort((a, b) => b.added - a.added)
-    .slice(0, 20)
-    .map((g) => ({ slug: g.slug }));
+  return games.map((g) => ({ slug: g.slug }));
 }
 
 const platformNames = (g: GameDetail) => g.platforms.map((p) => PLATFORM_FAMILIES.find((f) => f.slug === p)?.name ?? p);
@@ -71,44 +68,47 @@ async function GameContent({ params }: Pick<PageProps<"/games/[slug]">, "params"
 
   return (
     <article>
-      <header className="relative isolate overflow-hidden border-b border-line">
-        <div className="absolute inset-0 -z-10">
-          <GameImage src={game.image} alt="" sizes="100vw" priority className="opacity-40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/75 to-bg/30" />
-        </div>
-        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 pb-10 pt-10 sm:px-6 sm:pt-16">
-          <nav aria-label="Breadcrumb" className="text-sm text-muted">
-            <ol className="flex gap-2">
-              <li>
-                <Link href="/" className="hover:text-ink">
-                  Upcoming games
-                </Link>
-              </li>
-              <li aria-hidden>›</li>
-              <li aria-current="page" className="text-ink">
-                {game.name}
-              </li>
-            </ol>
-          </nav>
-          <h1 className="max-w-4xl font-display text-4xl font-bold tracking-tight sm:text-6xl">{game.name}</h1>
-          <div className="flex flex-wrap items-center gap-4">
-            <p className="text-lg">
-              <span className="text-muted">Release date: </span>
-              <time dateTime={game.released ?? undefined} className="font-semibold">
-                {formatReleaseDate(game.released, game.tba)}
-              </time>
-            </p>
-            <PlatformBadges platforms={game.platforms} full />
+      <header className="border-b border-ink">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-12 pt-8 sm:px-6 sm:pt-12 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div className="flex flex-col gap-6 lg:order-first lg:col-span-7">
+            <nav aria-label="Breadcrumb" className="text-sm text-muted">
+              <ol className="flex gap-2">
+                <li>
+                  <Link href="/" className="hover:text-accent">
+                    Upcoming games
+                  </Link>
+                </li>
+                <li aria-hidden>›</li>
+                <li aria-current="page" className="text-ink">
+                  {game.name}
+                </li>
+              </ol>
+            </nav>
+            <h1 className="max-w-4xl font-display text-5xl font-extrabold leading-[0.92] tracking-[-0.045em] sm:text-7xl">{game.name}</h1>
+            <div className="flex flex-wrap items-center gap-4">
+              <p className="text-lg">
+                <span className="text-muted">Release date: </span>
+                <time dateTime={game.released ?? undefined} className="font-display font-bold text-accent">
+                  {formatReleaseDate(game.released, game.tba)}
+                </time>
+              </p>
+              <PlatformBadges platforms={game.platforms} full />
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <WatchlistButton game={summary} />
+              <StoreLinks stores={game.stores} gameSlug={game.slug} />
+            </div>
           </div>
-          <Countdown released={game.released} tba={game.tba} />
-          <div className="flex flex-wrap items-center gap-3">
-            <WatchlistButton game={summary} />
-            <StoreLinks stores={game.stores} gameSlug={game.slug} />
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <div className="relative aspect-[4/3] overflow-hidden border border-ink">
+              <GameImage src={game.image} alt="" sizes="(min-width: 1024px) 40vw, 100vw" priority />
+            </div>
+            <Countdown released={game.released} tba={game.tba} />
           </div>
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-10 sm:px-6 lg:grid-cols-3">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 pt-12 sm:px-6 lg:grid-cols-3">
         <div className="flex flex-col gap-10 lg:col-span-2">
           {game.trailer && (
             <section aria-labelledby="trailer">
@@ -140,7 +140,7 @@ async function GameContent({ params }: Pick<PageProps<"/games/[slug]">, "params"
           )}
         </div>
 
-        <aside aria-labelledby="facts" className="h-fit rounded-2xl border border-line bg-surface p-6 lg:sticky lg:top-24">
+        <aside aria-labelledby="facts" className="h-fit border border-ink bg-surface p-6 lg:sticky lg:top-24">
           <h2 id="facts" className="font-display text-xl font-semibold">
             Game facts
           </h2>

@@ -17,6 +17,9 @@ export async function generateMetadata({ params }: PageProps<"/platforms/[platfo
   };
 }
 
+// The platform is a fixed set, so navigations may wait for the page instead of streaming an instant shell.
+export const instant = false;
+
 export default async function PlatformPage({ params }: PageProps<"/platforms/[platform]">) {
   // All four platforms are prerendered, so awaiting params here keeps the page fully static.
   const platform = findPlatform((await params).platform);
