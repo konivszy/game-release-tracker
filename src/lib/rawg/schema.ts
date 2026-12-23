@@ -27,6 +27,8 @@ export const rawgGameList = z.object({
 
 export const rawgGameDetail = rawgGame.extend({
   description_raw: z.string().nullish(),
+  /** HTML version, used when the plain-text one is empty (RAWG leaves it blank for many games). */
+  description: z.string().nullish(),
   website: z.string().nullish(),
   developers: z.array(named).nullish(),
   publishers: z.array(named).nullish(),

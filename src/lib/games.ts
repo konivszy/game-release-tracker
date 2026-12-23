@@ -6,6 +6,7 @@ import { hasRawgKey, rawgGet, rawgGetJson } from "@/lib/rawg/client";
 import { fixtureGames } from "@/lib/rawg/fixtures";
 import { sortByReleaseDate, toGameDetail, toGameSummary } from "@/lib/rawg/mappers";
 import { rawgGameDetail, rawgGameList, rawgMovies, rawgRedirect, rawgScreenshots, rawgStores } from "@/lib/rawg/schema";
+import { fetchSteamScreenshots, steamAppId } from "@/lib/steam";
 import type { GameDetail, GamePage, GameSummary } from "@/lib/types";
 
 /**
@@ -77,9 +78,12 @@ export async function getGame(slug: string): Promise<GameLookup> {
     rawgGet(`/games/${id}/movies`, {}, rawgMovies),
     rawgGet(`/games/${id}/stores`, {}, rawgStores),
   ]);
+  const game = toGameDetail(detail.data, screenshots?.results ?? [], movies?.results ?? [], stores?.results ?? []);
+  const steamId = steamAppId((stores?.results ?? []).find((s) => s.store_id === 1)?.url);
+  const steamScreenshots = steamId ? await fetchSteamScreenshots(steamId) : [];
   return {
     kind: "game",
-    game: toGameDetail(detail.data, screenshots?.results ?? [], movies?.results ?? [], stores?.results ?? []),
+    game: steamScreenshots.length > 0 ? { ...game, screenshots: steamScreenshots } : game,
   };
 }
 

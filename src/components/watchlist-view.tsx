@@ -10,10 +10,10 @@ export function WatchlistView() {
 
   if (list.length === 0) {
     return (
-      <div className="mt-12 rounded-2xl border border-dashed border-line p-10 text-center">
+      <div className="mt-12 border border-dashed border-ink p-10 text-center">
         <p className="font-display text-xl font-semibold">Nothing saved yet</p>
         <p className="mt-2 text-muted">Tap the bookmark on any game to keep its countdown here.</p>
-        <Link href="/" className="mt-6 inline-flex h-11 items-center rounded-full bg-accent px-6 text-sm font-semibold text-accent-ink">
+        <Link href="/" className="mt-6 inline-flex h-11 items-center bg-accent px-6 text-sm font-semibold text-accent-ink">
           Browse upcoming games
         </Link>
       </div>

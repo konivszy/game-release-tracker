@@ -102,7 +102,7 @@ export function SearchBox() {
         />
       </form>
       {visible && (
-        <ul id={listId} role="listbox" className="absolute right-0 top-12 z-40 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-line bg-surface-2 shadow-2xl">
+        <ul id={listId} role="listbox" className="absolute right-0 top-12 z-40 w-[min(22rem,calc(100vw-2rem))] overflow-hidden border border-ink bg-surface-2 shadow-2xl">
           {results.map((r, i) => (
             <li key={r.slug} id={`${listId}-${i}`} role="option" aria-selected={i === active}>
               <Link

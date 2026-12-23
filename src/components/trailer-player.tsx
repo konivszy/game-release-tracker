@@ -20,7 +20,7 @@ export function TrailerPlayer({ trailer, gameSlug, gameName }: { trailer: Traile
   };
 
   return (
-    <div className="relative aspect-video overflow-hidden rounded-2xl border border-line bg-surface">
+    <div className="relative aspect-video overflow-hidden border border-ink bg-surface">
       {src ? (
         <video src={src} poster={trailer.poster} controls autoPlay playsInline className="h-full w-full bg-black" aria-label={`${gameName}: ${trailer.name}`} />
       ) : (
