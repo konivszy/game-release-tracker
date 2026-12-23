@@ -91,10 +91,11 @@ Animations respect `prefers-reduced-motion`.
 ## Tests
 
 ```bash
-npm test
+npm test          # unit tests (Vitest)
+npm run e2e       # end-to-end tests (Playwright, Chromium)
 ```
 
-54 unit tests (Vitest) cover the logic most likely to break quietly:
+68 unit tests (Vitest) cover the logic most likely to break quietly:
 
 - release windows and calendar-day countdowns, including daylight saving;
 - API response mapping and validation;
@@ -104,7 +105,9 @@ npm test
 - the rate limiter;
 - consent-gated tracking in both Tag Manager and gtag modes (jsdom).
 
-CI (`.github/workflows/ci.yml`) runs lint, type checking, tests and a production build on every push and pull request.
+End-to-end tests (Playwright, in `e2e/`) run against a production build on demo data and cover search suggestions, the search results page, and the watchlist: saving, reloading, and removing games.
+
+CI (`.github/workflows/ci.yml`) runs lint, type checking, unit tests and a production build, and then the end-to-end tests, on every push and pull request.
 
 ## Getting started
 
@@ -120,7 +123,8 @@ Open http://localhost:3000. Without a key, a banner says the site is running on 
 |---|---|
 | `npm run dev` | development server |
 | `npm run build` / `npm start` | production build and server |
-| `npm run check` | lint, type check and tests |
+| `npm run check` | lint, type check and unit tests |
+| `npm run e2e` | end-to-end tests (Playwright) |
 
 ## Deployment
 
